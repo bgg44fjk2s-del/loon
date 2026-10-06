@@ -1,0 +1,9 @@
+#!name = 小红书过滤视频
+#!desc = 过滤小红书首页/发现页视频笔记，仅保留图文。已按小红书 9.44.1 的 rec.rnote.com /api/sns/v6/homefeed 实机验证。
+#!author = OpenAI
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/rec\.rnote\.com\/api\/sns\/v\d+\/homefeed(?:\?|$)/ then response.json.jq("if ((.data|type)==\"object\" and (.data.items|type)==\"array\") then .data.items |= map(select((((.note_card.type // .noteCard.type // .type // \"\") | ascii_downcase) != \"video\"))) elif (.data|type)==\"array\" then .data |= map(select((((.note_card.type // .noteCard.type // .type // \"\") | ascii_downcase) != \"video\"))) else . end")
+
+[Mitm]
+hostname = rec.rnote.com
