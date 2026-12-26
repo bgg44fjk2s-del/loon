@@ -8,11 +8,17 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://github.com/bgg44fjk2s-del/loon
 #!icon=https://hub.kelee.one/icons/app/RedPaper.png
-#!date=2026-12-26 22:45:00
+#!date=2026-12-26 23:35:00
 
 [Rule]
+# 阻断小红书 QUIC，防止 HTTP/3 绕过 MitM
 AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT
 AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, rnote.com)), REJECT
+# 阻断小红书私有 HTTPDNS / GSLB，防止下发直连 IP 绕过域名 MitM
+DOMAIN, gslb.rnote.com, REJECT
+DOMAIN, gslb.xiaohongshu.com, REJECT
+DOMAIN, mediacloud.rnote.com, REJECT
+DOMAIN, mediacloud.xiaohongshu.com, REJECT
 
 [Rewrite]
 # 小红书水印配置图
