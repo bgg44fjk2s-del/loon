@@ -1,0 +1,12 @@
+#!name = 小红书图片去水印
+#!desc = 修复小红书保存图片时添加平台水印的问题。支持 rnote.com 与 xiaohongshu.com；已在小红书 9.44.1 实机验证。启用后重新打开图文笔记再保存；不移除图片作者自行添加的水印。
+#!homepage = https://github.com/bgg44fjk2s-del/loon
+#!date = 2026-12-26
+#!loon_version = 3.5.1(978)
+
+# 仅处理图文详情的图片保存标记，不修改首页过滤、分流或代理节点。
+[Rewrite]
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/note\/imagefeed(?:\?|$)/ then response.json.replace("data[0].note_list[0].media_save_config.disable_watermark", true)
+
+[Mitm]
+hostname = edith.rnote.com, edith.xiaohongshu.com
