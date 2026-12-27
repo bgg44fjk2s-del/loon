@@ -1,9 +1,17 @@
-# NAME: Apple Intelligence
-# DESC: Apple Intelligence 与 Private Cloud Compute 中继域名
+# NAME: Apple Intelligence & Siri ChatGPT Extension
+# DESC: Apple Intelligence、Private Cloud Compute、Siri 与 ChatGPT 扩展地区校验域名（需走美国节点）
 # UPDATED: 2026-12-28
 
 DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,apple-relay.mask.apple-dns.net
 DOMAIN,cp4.cloudflare.com
 DOMAIN,cognitive.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,gspe79-ssl.ls.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,mask-api.icloud.com
