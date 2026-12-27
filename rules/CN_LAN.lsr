@@ -1,0 +1,17 @@
+# NAME: LAN & CN Direct
+# DESC: 局域网与国内 IP 直连规则（替代失效的旧 kelee.one LAN/CN REGION 订阅）
+# UPDATED: 2026-12-28
+
+# 局域网直连
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.0.0.0/24,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,198.18.0.0/15,no-resolve
+IP-CIDR6,::1/128,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve
+
+# 中国大陆 IP 直连
+GEOIP,cn
