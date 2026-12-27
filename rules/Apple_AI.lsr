@@ -1,0 +1,9 @@
+# NAME: Apple Intelligence
+# DESC: Apple Intelligence 与 Private Cloud Compute 中继域名
+# UPDATED: 2026-12-28
+
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,cognitive.apple.com
