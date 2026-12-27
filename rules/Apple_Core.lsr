@@ -1,10 +1,7 @@
 # NAME: Apple Core Services
-# DESC: 苹果基础服务、iCloud、App Store 与 17.0.0.0/8
+# DESC: 苹果基础服务、iCloud、App Store 与 17.0.0.0/8（不含 Apple Intelligence / Siri AI 域）
 # UPDATED: 2026-12-28
 
-DOMAIN,gspe1-ssl.ls.apple.com
-DOMAIN,guzzoni.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,icloud.com
 DOMAIN-SUFFIX,icloud.com.cn
