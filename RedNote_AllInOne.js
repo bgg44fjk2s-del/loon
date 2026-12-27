@@ -129,6 +129,17 @@ function isFeedItemBlocked(item) {
   const type = String(card.type || item.type || "").toLowerCase();
   if (type === "video" || type === "live") return true;
 
+  if (
+    card.video_info ||
+    card.video_info_v2 ||
+    card.video ||
+    item.video_info ||
+    item.video_info_v2 ||
+    (typeof card.widgets_context === "string" && card.widgets_context.indexOf('"video":true') !== -1)
+  ) {
+    return true;
+  }
+
   if (item.model_type === "live_v2" || card.model_type === "live_v2") return true;
 
   const isAd =
@@ -443,17 +454,25 @@ try {
       };
 
       if (Array.isArray(obj.data)) {
+        const beforeLen = obj.data.length;
         const { next, listChanged } = filterList(obj.data);
         if (listChanged) {
           obj.data = next;
           changed = true;
         }
+        const trace = readStore("XHS_HF_TRACE", []);
+        trace.push({ at: now, path, before: beforeLen, after: next.length, changed });
+        writeStore("XHS_HF_TRACE", trace.slice(-15));
       } else if (obj && obj.data && Array.isArray(obj.data.items)) {
+        const beforeLen = obj.data.items.length;
         const { next, listChanged } = filterList(obj.data.items);
         if (listChanged) {
           obj.data.items = next;
           changed = true;
         }
+        const trace = readStore("XHS_HF_TRACE", []);
+        trace.push({ at: now, path, before: beforeLen, after: next.length, changed });
+        writeStore("XHS_HF_TRACE", trace.slice(-15));
       }
     } else if (path.endsWith("/v10/note/video/save")) {
       // 视频保存：替换为无水印原视频地址并解除禁止保存限制
