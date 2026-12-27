@@ -1,0 +1,21 @@
+# NAME: Apple Core Services
+# DESC: 苹果基础服务、iCloud、App Store 与 17.0.0.0/8
+# UPDATED: 2026-12-28
+
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,apple-dns.net
+DOMAIN-SUFFIX,networking.apple
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,aaplimg.com
+IP-CIDR,17.0.0.0/8,no-resolve
