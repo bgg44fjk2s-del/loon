@@ -1,6 +1,5 @@
 # NAME: Direct Custom
-# DESC: 自定义国内直连 CDN 域名（小红书图片/视频 CDN）
+# DESC: 自定义国内直连 CDN 域名（小红书国内图片/视频 CDN；rednotecdn.com 含海外节点，交由 CN_LAN GEOIP + Smart_Mode 自动分流）
 # UPDATED: 2026-12-28
 
 DOMAIN-SUFFIX,xhscdn.com
-DOMAIN-SUFFIX,rednotecdn.com
