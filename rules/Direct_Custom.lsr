@@ -1,0 +1,6 @@
+# NAME: Direct Custom
+# DESC: 自定义国内直连 CDN 域名（小红书图片/视频 CDN）
+# UPDATED: 2026-12-28
+
+DOMAIN-SUFFIX,xhscdn.com
+DOMAIN-SUFFIX,rednotecdn.com
