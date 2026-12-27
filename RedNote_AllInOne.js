@@ -207,11 +207,16 @@ function collectCommentLivePhotos(comment, cache, now) {
 }
 
 try {
+  const rawUrl = String(($request && $request.url) || "");
+  const path = rawUrl.split("?")[0];
   if (!$response || !$response.body) {
+    if (/\/v\d+\/(?:homefeed|localfeed)$/i.test(path)) {
+      const errs = readStore("XHS_HF_ERR", []);
+      errs.push({ at: Date.now(), path, err: "empty_body" });
+      writeStore("XHS_HF_ERR", errs.slice(-10));
+    }
     $done({});
   } else {
-    const rawUrl = String(($request && $request.url) || "");
-    const path = rawUrl.split("?")[0];
     let obj = JSON.parse($response.body);
     let changed = false;
     const now = Date.now();
@@ -474,7 +479,7 @@ try {
         }
         const trace = readStore("XHS_HF_TRACE", []);
         trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
-        writeStore("XHS_HF_TRACE", trace.slice(-4));
+        writeStore("XHS_HF_TRACE", trace.slice(-6));
       } else if (obj && obj.data && Array.isArray(obj.data.items)) {
         const beforeLen = obj.data.items.length;
         const { next, dropped, listChanged } = filterList(obj.data.items);
@@ -484,7 +489,11 @@ try {
         }
         const trace = readStore("XHS_HF_TRACE", []);
         trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
-        writeStore("XHS_HF_TRACE", trace.slice(-4));
+        writeStore("XHS_HF_TRACE", trace.slice(-6));
+      } else {
+        const errs = readStore("XHS_HF_ERR", []);
+        errs.push({ at: now, path, err: "unexpected_shape", keys: obj && obj.data ? Object.keys(obj.data).slice(0, 8) : null });
+        writeStore("XHS_HF_ERR", errs.slice(-10));
       }
     } else if (path.endsWith("/v10/note/video/save")) {
       // 视频保存：替换为无水印原视频地址并解除禁止保存限制
@@ -517,6 +526,15 @@ try {
 
     $done(changed ? { body: JSON.stringify(obj) } : {});
   }
-} catch (_) {
+} catch (err) {
+  try {
+    const rawUrl = String(($request && $request.url) || "");
+    const path = rawUrl.split("?")[0];
+    if (path.indexOf("homefeed") !== -1 || path.indexOf("localfeed") !== -1) {
+      const errs = readStore("XHS_HF_ERR", []);
+      errs.push({ at: Date.now(), path, err: String(err), bodyLen: $response && $response.body ? $response.body.length : -1 });
+      writeStore("XHS_HF_ERR", errs.slice(-10));
+    }
+  } catch (_) {}
   $done({});
 }
