@@ -436,11 +436,23 @@ try {
       }
     } else if (/\/v\d+\/(?:homefeed|localfeed)$/i.test(path)) {
       // 首页与同城信息流：过滤广告、带货/商品、直播卡片及普通视频笔记，保留普通图文与 Live 图
+      const summarizeCard = (it) => {
+        const c = (it && (it.note_card || it.noteCard || it)) || {};
+        return {
+          id: String(c.id || it.id || "").slice(0, 12),
+          t: c.type || it.type || "",
+          m: c.model_type || it.model_type || "",
+          a: c.is_ads || it.is_ads || false,
+          s: String(c.display_title || c.title || it.title || "").slice(0, 14)
+        };
+      };
       const filterList = (list) => {
         const next = [];
+        const dropped = [];
         let listChanged = false;
         for (const item of list) {
           if (isFeedItemBlocked(item)) {
+            dropped.push(summarizeCard(item));
             listChanged = true;
             continue;
           }
@@ -450,29 +462,29 @@ try {
           }
           next.push(item);
         }
-        return { next, listChanged };
+        return { next, dropped, listChanged };
       };
 
       if (Array.isArray(obj.data)) {
         const beforeLen = obj.data.length;
-        const { next, listChanged } = filterList(obj.data);
+        const { next, dropped, listChanged } = filterList(obj.data);
         if (listChanged) {
           obj.data = next;
           changed = true;
         }
         const trace = readStore("XHS_HF_TRACE", []);
-        trace.push({ at: now, path, before: beforeLen, after: next.length, changed });
-        writeStore("XHS_HF_TRACE", trace.slice(-15));
+        trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
+        writeStore("XHS_HF_TRACE", trace.slice(-4));
       } else if (obj && obj.data && Array.isArray(obj.data.items)) {
         const beforeLen = obj.data.items.length;
-        const { next, listChanged } = filterList(obj.data.items);
+        const { next, dropped, listChanged } = filterList(obj.data.items);
         if (listChanged) {
           obj.data.items = next;
           changed = true;
         }
         const trace = readStore("XHS_HF_TRACE", []);
-        trace.push({ at: now, path, before: beforeLen, after: next.length, changed });
-        writeStore("XHS_HF_TRACE", trace.slice(-15));
+        trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
+        writeStore("XHS_HF_TRACE", trace.slice(-4));
       }
     } else if (path.endsWith("/v10/note/video/save")) {
       // 视频保存：替换为无水印原视频地址并解除禁止保存限制
