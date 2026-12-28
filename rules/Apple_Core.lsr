@@ -15,4 +15,5 @@ DOMAIN-SUFFIX,apple-dns.net
 DOMAIN-SUFFIX,networking.apple
 DOMAIN-SUFFIX,itunes.com
 DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,me.com
 IP-CIDR,17.0.0.0/8,no-resolve
