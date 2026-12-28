@@ -8,7 +8,7 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://github.com/bgg44fjk2s-del/loon
 #!icon=https://hub.kelee.one/icons/app/RedPaper.png
-#!date=2026-12-27 20:08:00
+#!date=2026-12-28 15:10:00
 
 [Rule]
 # 阻断小红书 QUIC，防止 HTTP/3 绕过 MitM
@@ -42,29 +42,29 @@ response if ${url} ~= /^https:\/\/(?:edith|so)\.(?:rnote|xiaohongshu)\.com\/api\
 response if ${url} ~= /^https:\/\/(?:edith|so)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/search\/trending(?:\?|$)/i then response.json.replace(["data.queries", "data.hint_word"], ["[]", "{}"])
 
 [Script]
-response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除图片和实况照片水印", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除图片和实况照片水印", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/system\/service\/ui\/config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除整体配置 ui", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/system\/service\/ui\/config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除整体配置 ui", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/system_service\/config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除开屏广告 config", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v1\/system_service\/config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除开屏广告 config", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v2\/system_service\/splash_config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除开屏广告 splash_config", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v2\/system_service\/splash_config(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除开屏广告 splash_config", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除详情页小部件与关注页推荐", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除详情页小部件与关注页推荐", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/(?:edith|rec)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/followfeed(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除关注流推荐", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/(?:edith|rec)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/followfeed(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除关注流推荐", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除详情页感兴趣的人", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除详情页感兴趣的人", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除评论区图片与实况水印", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/edith\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v1\/interaction\/comment\/video\/download|v5\/note\/comment\/list)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除评论区图片与实况水印", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除图片和视频水印", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v2\/note\/feed|v3\/note\/videofeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除图片和视频水印", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/[a-z0-9-]+\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/(?:homefeed|localfeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="过滤首页同城广告视频与直播", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/[a-z0-9-]+\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/(?:homefeed|localfeed)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="过滤首页同城广告视频与直播", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/(?:edith|so)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/search\/notes(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除搜索页广告", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/(?:edith|so)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/v\d+\/search\/notes(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除搜索页广告", requires_body=true, timeout=10
 
-response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261227c") with tag="移除视频水印与解锁下载", requires_body=true, timeout=10
+response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除视频水印与解锁下载", requires_body=true, timeout=10
 
 [MitM]
 hostname = *.rnote.com, *.xiaohongshu.com
