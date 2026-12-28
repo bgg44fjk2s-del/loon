@@ -210,11 +210,6 @@ try {
   const rawUrl = String(($request && $request.url) || "");
   const path = rawUrl.split("?")[0];
   if (!$response || !$response.body) {
-    if (/\/v\d+\/(?:homefeed|localfeed)$/i.test(path)) {
-      const errs = readStore("XHS_HF_ERR", []);
-      errs.push({ at: Date.now(), path, err: "empty_body" });
-      writeStore("XHS_HF_ERR", errs.slice(-10));
-    }
     $done({});
   } else {
     let obj = JSON.parse($response.body);
@@ -441,23 +436,11 @@ try {
       }
     } else if (/\/v\d+\/(?:homefeed|localfeed)$/i.test(path)) {
       // 首页与同城信息流：过滤广告、带货/商品、直播卡片及普通视频笔记，保留普通图文与 Live 图
-      const summarizeCard = (it) => {
-        const c = (it && (it.note_card || it.noteCard || it)) || {};
-        return {
-          id: String(c.id || it.id || "").slice(0, 12),
-          t: c.type || it.type || "",
-          m: c.model_type || it.model_type || "",
-          a: c.is_ads || it.is_ads || false,
-          s: String(c.display_title || c.title || it.title || "").slice(0, 14)
-        };
-      };
       const filterList = (list) => {
         const next = [];
-        const dropped = [];
         let listChanged = false;
         for (const item of list) {
           if (isFeedItemBlocked(item)) {
-            dropped.push(summarizeCard(item));
             listChanged = true;
             continue;
           }
@@ -467,33 +450,21 @@ try {
           }
           next.push(item);
         }
-        return { next, dropped, listChanged };
+        return { next, listChanged };
       };
 
       if (Array.isArray(obj.data)) {
-        const beforeLen = obj.data.length;
-        const { next, dropped, listChanged } = filterList(obj.data);
+        const { next, listChanged } = filterList(obj.data);
         if (listChanged) {
           obj.data = next;
           changed = true;
         }
-        const trace = readStore("XHS_HF_TRACE", []);
-        trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
-        writeStore("XHS_HF_TRACE", trace.slice(-6));
       } else if (obj && obj.data && Array.isArray(obj.data.items)) {
-        const beforeLen = obj.data.items.length;
-        const { next, dropped, listChanged } = filterList(obj.data.items);
+        const { next, listChanged } = filterList(obj.data.items);
         if (listChanged) {
           obj.data.items = next;
           changed = true;
         }
-        const trace = readStore("XHS_HF_TRACE", []);
-        trace.push({ at: now, path, before: beforeLen, after: next.length, changed, kept: next.map(summarizeCard), dropped });
-        writeStore("XHS_HF_TRACE", trace.slice(-6));
-      } else {
-        const errs = readStore("XHS_HF_ERR", []);
-        errs.push({ at: now, path, err: "unexpected_shape", keys: obj && obj.data ? Object.keys(obj.data).slice(0, 8) : null });
-        writeStore("XHS_HF_ERR", errs.slice(-10));
       }
     } else if (path.endsWith("/v10/note/video/save")) {
       // 视频保存：替换为无水印原视频地址并解除禁止保存限制
@@ -526,15 +497,6 @@ try {
 
     $done(changed ? { body: JSON.stringify(obj) } : {});
   }
-} catch (err) {
-  try {
-    const rawUrl = String(($request && $request.url) || "");
-    const path = rawUrl.split("?")[0];
-    if (path.indexOf("homefeed") !== -1 || path.indexOf("localfeed") !== -1) {
-      const errs = readStore("XHS_HF_ERR", []);
-      errs.push({ at: Date.now(), path, err: String(err), bodyLen: $response && $response.body ? $response.body.length : -1 });
-      writeStore("XHS_HF_ERR", errs.slice(-10));
-    }
-  } catch (_) {}
+} catch (_) {
   $done({});
 }
