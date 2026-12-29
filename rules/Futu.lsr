@@ -118,3 +118,22 @@ IP-CIDR,43.132.106.6/32,no-resolve
 IP-CIDR,43.132.106.8/32,no-resolve
 IP-CIDR,43.132.138.67/32,no-resolve
 IP-CIDR,1.15.158.0/24,no-resolve
+
+# 2026-12-30 实测补全（富途 BTC 行情、地区校验与内置 IM 漏网 IP/域名）
+DOMAIN-SUFFIX,1400001456l4c.my-imcloud.com
+DOMAIN-KEYWORD,1400001456
+IP-CIDR,101.32.173.0/24,no-resolve
+IP-CIDR,101.33.49.0/24,no-resolve
+IP-CIDR,106.55.216.0/24,no-resolve
+IP-CIDR,124.156.145.0/24,no-resolve
+IP-CIDR,124.156.236.0/24,no-resolve
+IP-CIDR,162.14.3.0/24,no-resolve
+IP-CIDR,193.112.230.0/24,no-resolve
+IP-CIDR,27.44.122.0/24,no-resolve
+IP-CIDR,27.44.125.0/24,no-resolve
+IP-CIDR,59.83.208.234/32,no-resolve
+IP-CIDR,116.147.18.204/32,no-resolve
+IP-CIDR,122.192.134.140/32,no-resolve
+IP-CIDR,122.192.134.252/32,no-resolve
+IP-CIDR,157.148.42.230/32,no-resolve
+IP-CIDR,157.148.57.85/32,no-resolve
