@@ -8,7 +8,7 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://github.com/bgg44fjk2s-del/loon
 #!icon=https://hub.kelee.one/icons/app/RedPaper.png
-#!date=2026-12-28 15:10:00
+#!date=2026-12-29 23:30:00
 
 [Rule]
 # 阻断小红书 QUIC，防止 HTTP/3 绕过 MitM
@@ -67,4 +67,4 @@ response if ${url} ~= /^https:\/\/(?:edith|so)\.(?:rnote|xiaohongshu)\.com\/api\
 response if ${url} ~= /^https:\/\/(?:edith|rec|www)\.(?:rnote|xiaohongshu)\.com\/api\/sns\/(?:v4\/note\/videofeed|v10\/note\/video\/save)(?:\?|$)/i then script("https://raw.githubusercontent.com/bgg44fjk2s-del/loon/main/RedNote_AllInOne.js?v=20261228") with tag="移除视频水印与解锁下载", requires_body=true, timeout=10
 
 [MitM]
-hostname = *.rnote.com, *.xiaohongshu.com
+hostname = edith.rnote.com, edith.xiaohongshu.com, rec.rnote.com, rec.xiaohongshu.com, www.rnote.com, www.xiaohongshu.com, so.rnote.com, so.xiaohongshu.com, search.rnote.com, search.xiaohongshu.com, ci.rnote.com, ci.xiaohongshu.com
