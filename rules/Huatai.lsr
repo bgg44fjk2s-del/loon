@@ -1,0 +1,20 @@
+# NAME: Huatai International / Zhangle Global (华泰国际 / 涨乐全球通)
+# DESC: 华泰国际、涨乐全球通全系域名及实测直连裸 IP（Wi-Fi 走 HK_Auto 香港节点，香港流量卡自动 DIRECT）
+# UPDATED: 2026-12-30
+
+DOMAIN-SUFFIX,chinatai.com
+DOMAIN-SUFFIX,zhangle.com
+DOMAIN-SUFFIX,htsc.com.hk
+DOMAIN-SUFFIX,htsc.com.cn
+DOMAIN-SUFFIX,htsc.com
+DOMAIN-SUFFIX,htsc-global.com
+DOMAIN-SUFFIX,huatai.com
+DOMAIN-SUFFIX,huataius.com
+DOMAIN-SUFFIX,zlqqt.com
+DOMAIN-KEYWORD,zlqqt
+IP-CIDR,122.96.107.233/32,no-resolve
+IP-CIDR,120.79.254.241/32,no-resolve
+IP-CIDR,47.106.98.6/32,no-resolve
+IP-CIDR,221.6.6.22/32,no-resolve
+IP-CIDR,221.6.24.100/32,no-resolve
+IP-CIDR,157.0.28.40/32,no-resolve
