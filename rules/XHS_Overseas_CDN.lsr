@@ -1,13 +1,6 @@
-# NAME: Xiaohongshu Overseas CDN
-# DESC: 小红书海外媒体/头像/实况 CDN 域名（内地 Wi-Fi 走就近香港加速，香港流量卡直连；国内 IP 子域名继续交由 GEOIP,cn 直连）
-# UPDATED: 2026-12-29
+# NAME: Xiaohongshu Overseas (rnote + rednotecdn)
+# DESC: 小红书海外账号集群与媒体 CDN（内地 Wi-Fi 走 HK_Smart 就近香港 EdgeOne 加速，香港流量卡自动 DIRECT）
+# UPDATED: 2026-12-30
 
-DOMAIN,sns-v27-ae.rednotecdn.com
-DOMAIN,sns-v28-ae.rednotecdn.com
-DOMAIN,sns-i8.rednotecdn.com
-DOMAIN,sns-i11.rednotecdn.com
-DOMAIN,sns-i11-ae.rednotecdn.com
-DOMAIN,sns-i27-ae.rednotecdn.com
-DOMAIN,sns-i28-ae.rednotecdn.com
-DOMAIN,sns-avatar-qc.rednotecdn.com
-DOMAIN,sns-avatar-qc-ae.rednotecdn.com
+DOMAIN-SUFFIX,rnote.com
+DOMAIN-SUFFIX,rednotecdn.com
