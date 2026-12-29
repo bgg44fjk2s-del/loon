@@ -119,9 +119,12 @@ IP-CIDR,43.132.106.8/32,no-resolve
 IP-CIDR,43.132.138.67/32,no-resolve
 IP-CIDR,1.15.158.0/24,no-resolve
 
-# 2026-12-30 实测补全（富途 BTC 行情、地区校验与内置 IM 漏网 IP/域名）
+# 2026-12-30 实测补全（富途 BTC 行情、地区校验、腾讯云海外 ASN 132203 与内置 IM/VOD）
+DOMAIN,license.vod2.myqcloud.com
 DOMAIN-SUFFIX,1400001456l4c.my-imcloud.com
 DOMAIN-KEYWORD,1400001456
+IP-ASN,132203,no-resolve
+IP-CIDR,42.193.0.0/16,no-resolve
 IP-CIDR,101.32.173.0/24,no-resolve
 IP-CIDR,101.33.49.0/24,no-resolve
 IP-CIDR,106.55.216.0/24,no-resolve
