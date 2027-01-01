@@ -1,10 +1,19 @@
 # NAME: Direct Custom
-# DESC: 自定义国内直连域名（小红书国内 CDN、美团、银联、阿里风控、腾讯 PCDN；rednotecdn.com 含海外节点交由 GEOIP + Smart_Mode 自动分流）
-# UPDATED: 2026-12-28
+# DESC: 自定义国内直连域名（小红书国内 CDN、美团、银联、阿里/淘宝/支付宝、字节国内、高德、腾讯 PCDN）
+# UPDATED: 2027-01-01
 
 DOMAIN-SUFFIX,xhscdn.com
 DOMAIN-SUFFIX,meituan.net
 DOMAIN-SUFFIX,meituan.com
 DOMAIN-SUFFIX,cup.com.cn
 DOMAIN-SUFFIX,aliapp.org
+DOMAIN-SUFFIX,taobao.com
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,alipayobjects.com
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,zijieapi.com
+DOMAIN-SUFFIX,bytednsdoc.com
+DOMAIN-SUFFIX,douyinpic.com
+DOMAIN-SUFFIX,amap.com
+DOMAIN-SUFFIX,autonavi.com
 DOMAIN-SUFFIX,tencent-cloud.net
