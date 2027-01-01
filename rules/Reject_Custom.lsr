@@ -1,0 +1,6 @@
+# NAME: Reject Custom
+# DESC: 自定义拦截无用统计/设备指纹追踪域名（微信蜂窝 PCDN 无路由报错域名、数盟广告指纹 SDK）
+# UPDATED: 2027-01-01
+
+DOMAIN,apd-pcdnwxstat.teg.tencent-cloud.net
+DOMAIN-SUFFIX,shuzilm.cn
