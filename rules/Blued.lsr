@@ -1,0 +1,13 @@
+# NAME: Blued
+# DESC: Blued 全系接口、聊天长连接、图片与网关域名（基于手机实抓日志）
+# UPDATED: 2027-01-02
+
+DOMAIN-SUFFIX,blued.cn
+DOMAIN-SUFFIX,blued.com
+DOMAIN-SUFFIX,bldimg.cn
+DOMAIN-SUFFIX,bldimg.com
+DOMAIN-SUFFIX,irisgw.cn
+DOMAIN-SUFFIX,irisdt.cn
+DOMAIN-SUFFIX,danlan.org
+DOMAIN-SUFFIX,bluecity.com
+USER-AGENT,*Blued*
